@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Impeccable (pengaturan lokal)
 .impeccable/config.local.json
+
+# catatan rencana lokal (tidak untuk repo)
+StudyHub Plan.txt

@@ -32,6 +32,7 @@ Platform belajar kolaboratif berbahasa Indonesia: perpustakaan materi, kelompok 
 
 ```
 supabase/migrations/0001_init.sql   # skema, RLS, trigger, RPC (jalankan di SQL Editor)
+supabase/migrations/0002_fix_submit_quiz_attempt.sql  # perbaikan RPC penilaian kuis
 scripts/seed-demo.mjs               # data demo idempoten (kategori, user, materi, kuis, grup, forum)
 src/app/(app)/                      # halaman setelah login (dashboard, materi, grup, forum, kuis, ...)
 src/app/(auth)/                     # login & register
@@ -61,6 +62,8 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ### 3. Skema database
 
 Buka **SQL Editor** di Supabase, tempel seluruh isi `supabase/migrations/0001_init.sql`, lalu jalankan. File ini membuat enum, tabel, kebijakan RLS, trigger XP/streak/badge, serta RPC (`get_leaderboard`, `get_quiz_questions`, `submit_quiz_attempt`, `mark_best_answer`).
+
+Lanjutkan dengan `supabase/migrations/0002_fix_submit_quiz_attempt.sql` (satu kali). File ini membuat ulang RPC `submit_quiz_attempt` agar tidak error `column reference "question_id" is ambiguous` saat jawaban kuis dikirim. Urutan file penting: jalankan `0001` dulu, baru `0002`.
 
 ### 4. Data demo
 
