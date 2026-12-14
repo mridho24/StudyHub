@@ -1070,6 +1070,10 @@ async function main() {
 
   // 9. Notifikasi untuk Andi
   check(
+    await supabase.from("notifications").delete().in("user_id", [userIds.andi, userIds.rina_mentor].filter(Boolean)),
+    "hapus notifikasi demo",
+  );
+  check(
     await supabase.from("notifications").insert([
       {
         user_id: userIds.andi,
