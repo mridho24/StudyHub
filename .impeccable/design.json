@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T10:00:00.000Z",
+  "title": "Design System: StudyHub",
+  "extensions": {
+    "colorMeta": {
+      "ink-violet": {
+        "role": "primary",
+        "displayName": "Tinta Stabilo Ungu",
+        "canonical": "oklch(0.54 0.21 288)",
+        "tonalRamp": [
+          "oklch(0.18 0.06 288)",
+          "oklch(0.28 0.10 288)",
+          "oklch(0.38 0.15 288)",
+          "oklch(0.47 0.19 288)",
+          "oklch(0.54 0.21 288)",
+          "oklch(0.66 0.19 288)",
+          "oklch(0.80 0.13 290)",
+          "oklch(0.94 0.05 292)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kertas",
+        "canonical": "oklch(0.985 0.006 290)",
+        "tonalRamp": [
+          "oklch(0.17 0.018 288)",
+          "oklch(0.30 0.020 288)",
+          "oklch(0.45 0.018 289)",
+          "oklch(0.60 0.014 289)",
+          "oklch(0.75 0.010 290)",
+          "oklch(0.87 0.008 290)",
+          "oklch(0.94 0.007 290)",
+          "oklch(0.985 0.006 290)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(0.23 0.03 288)",
+        "tonalRamp": [
+          "oklch(0.16 0.02 288)",
+          "oklch(0.23 0.03 288)",
+          "oklch(0.34 0.04 288)",
+          "oklch(0.48 0.035 288)",
+          "oklch(0.60 0.03 289)",
+          "oklch(0.72 0.024 289)",
+          "oklch(0.85 0.015 290)",
+          "oklch(0.96 0.01 290)"
+        ]
+      },
+      "highlighter-amber": {
+        "role": "secondary",
+        "displayName": "Stabilo Amber",
+        "canonical": "oklch(0.78 0.15 75)",
+        "tonalRamp": [
+          "oklch(0.22 0.05 75)",
+          "oklch(0.35 0.09 75)",
+          "oklch(0.48 0.12 75)",
+          "oklch(0.62 0.14 75)",
+          "oklch(0.78 0.15 75)",
+          "oklch(0.85 0.13 78)",
+          "oklch(0.92 0.08 80)",
+          "oklch(0.97 0.03 82)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero landing saja, maksimal dua baris."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Judul halaman dan bagian besar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Judul kartu, nama materi, judul dialog."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Isi materi dan diskusi."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tombol, badge, dan metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 1px 2px color-mix(in oklch, var(--foreground) 6%, transparent), 0 12px 32px -12px color-mix(in oklch, var(--foreground) 18%, transparent)",
+        "purpose": "Permukaan kartu standar di seluruh aplikasi."
+      },
+      {
+        "name": "margin-ring",
+        "value": "0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent)",
+        "purpose": "Garis tipis pengganti bayangan di mode gelap."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Transisi warna, border, dan bayangan."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Hover dan focus."
+      },
+      {
+        "name": "duration-base",
+        "value": "200ms",
+        "purpose": "Buka/tutup dialog dan sheet."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aksi utama di halaman; satu per area.",
+      "html": "<button class=\"ds-btn-primary\">Mulai belajar</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: 16px; background: oklch(0.54 0.21 288); color: oklch(0.99 0.005 290); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 150ms cubic-bezier(0.4,0,0.2,1), transform 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-primary:hover { background: color-mix(in oklch, oklch(0.54 0.21 288) 80%, transparent); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, oklch(0.54 0.21 288) 30%, transparent); } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Aksi sekunder di samping tombol utama.",
+      "html": "<button class=\"ds-btn-outline\">Lihat materi</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border: 1px solid oklch(0.915 0.016 290); border-radius: 16px; background: transparent; color: oklch(0.23 0.03 288); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-outline:hover { background: oklch(0.965 0.012 290); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, oklch(0.62 0.16 288) 35%, transparent); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Aksi lembut di dalam kartu atau toolbar.",
+      "html": "<button class=\"ds-btn-secondary\">Tandai selesai</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: 16px; background: oklch(0.96 0.02 292); color: oklch(0.34 0.06 290); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-secondary:hover { background: color-mix(in oklch, oklch(0.96 0.02 292) 92%, oklch(0.23 0.03 288)); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, oklch(0.54 0.21 288) 25%, transparent); }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Pencarian materi, grup, atau kuis di topbar dan halaman daftar.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Cari materi, grup, kuis...\" />",
+      "css": ".ds-input { height: 36px; width: 100%; padding: 0 12px; border: 1px solid oklch(0.9 0.018 290); border-radius: 16px; background: transparent; color: oklch(0.23 0.03 288); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 14px; transition: border-color 150ms cubic-bezier(0.4,0,0.2,1), box-shadow 150ms cubic-bezier(0.4,0,0.2,1); } .ds-input::placeholder { color: oklch(0.53 0.035 288); } .ds-input:focus-visible { outline: none; border-color: oklch(0.62 0.16 288); box-shadow: 0 0 0 3px color-mix(in oklch, oklch(0.62 0.16 288) 30%, transparent); }"
+    },
+    {
+      "name": "Paper Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Lembar materi, kuis, grup, atau ringkasan statistik.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">Dasar HTML untuk Pemula</h3><p class=\"ds-card-body\">Kenali struktur halaman web dan tag yang paling sering dipakai.</p></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 22px; background: oklch(1 0 0); color: oklch(0.23 0.03 288); box-shadow: 0 1px 2px color-mix(in oklch, oklch(0.23 0.03 288) 6%, transparent), 0 12px 32px -12px color-mix(in oklch, oklch(0.23 0.03 288) 18%, transparent), 0 0 0 1px color-mix(in oklch, oklch(0.23 0.03 288) 10%, transparent); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; } .ds-card-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; } .ds-card-body { margin: 0; font-size: 14px; line-height: 1.6; color: oklch(0.53 0.035 288); }"
+    },
+    {
+      "name": "Violet Badge",
+      "kind": "chip",
+      "refersTo": "badge-pill",
+      "description": "Label kategori, tingkat kesulitan, atau status.",
+      "html": "<span class=\"ds-badge\">Pemula</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding: 0 8px; border: 1px solid transparent; border-radius: 9999px; background: oklch(0.54 0.21 288); color: oklch(0.99 0.005 290); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12px; font-weight: 600; white-space: nowrap; }"
+    },
+    {
+      "name": "Sidebar Nav Item",
+      "kind": "nav",
+      "description": "Navigasi utama aplikasi; satu item aktif per halaman.",
+      "html": "<a class=\"ds-nav-item is-active\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/></svg>Materi</a>",
+      "css": ".ds-nav-item { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 22px; color: oklch(0.53 0.035 288); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 150ms cubic-bezier(0.4,0,0.2,1), color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-nav-item:hover { background: oklch(0.95 0.03 292); color: oklch(0.30 0.06 290); } .ds-nav-item.is-active { background: color-mix(in oklch, oklch(0.54 0.21 288) 12%, transparent); color: oklch(0.54 0.21 288); font-weight: 600; } .ds-nav-item:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, oklch(0.62 0.16 288) 30%, transparent); }"
+    },
+    {
+      "name": "Progress Bar",
+      "kind": "custom",
+      "description": "Progres belajar, XP menuju level berikutnya, dan target.",
+      "html": "<div class=\"ds-progress\"><div class=\"ds-progress-fill\" style=\"width: 65%\"></div></div>",
+      "css": ".ds-progress { height: 8px; width: 100%; overflow: hidden; border-radius: 9999px; background: oklch(0.965 0.012 290); } .ds-progress-fill { height: 100%; border-radius: 9999px; background: oklch(0.54 0.21 288); transition: width 200ms cubic-bezier(0.4,0,0.2,1); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Meja Belajar & Stabilo",
+    "overview": "StudyHub terasa seperti meja belajar yang dirapikan bareng teman: kertas, catatan bertanda stabilo, dan hal-hal yang ditempel sebagai pengingat. Arahnya berani dan ekspresif, bukan tenang dan minimal — tetapi keberanian itu dipakai untuk membuat belajar terasa hidup, bukan untuk pamer efek.\n\nNetralnya berasal dari kertas: latar putih kehangatan ungu tipis, kartu putih bersih, garis margin abu-abu ungu. Aksennya satu warna utama: tinta ungu (oklch 0.54 0.21 288) yang dipakai seperti stabilo — menandai hal penting, bukan mewarnai semuanya. Amber dan hijau hanya muncul sebagai penanda status (highlight, berhasil).\n\nKesan \"ekspresif\" dibangun lewat komposisi yang sedikit miring (kartu landing dirotasi ±2°), sudut yang besar, label tebal, dan tumpukan kertas; bukan lewat gradient neon, glow berlebihan, maskot, atau confetti. Hindari tiga anti-referensi yang disepakati: dashboard SaaS korporat, tiruan Duolingo, dan estetika neon/AI.",
+    "keyCharacteristics": [
+      "Kertas hangat + tinta ungu; satu aksen utama per layar.",
+      "Sudut besar (16–35px) dan label tebal; garis tipis sebagai penggaris.",
+      "Kartu terasa seperti lembaran yang ditumpuk, sesekali miring 1–2°.",
+      "Bahasa Indonesia, nada ramah dan suportif, tidak menggurui."
+    ],
+    "rules": [
+      {
+        "name": "The Highlighter Rule",
+        "body": "Ungu menandai tindakan dan hal yang penting. Jika satu layar memakai ungu di semua elemen, tidak ada yang tersorot.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Ink Rule",
+        "body": "Hanya satu aksen sekunder (amber, hijau, atau merah) yang boleh muncul per layar, dan hanya untuk status — bukan dekorasi.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Stack Rule",
+        "body": "Satu kartu = satu lembar. Jika butuh penekanan, tambahkan lembar kedua atau miringkan sedikit; jangan menambah bayangan berat atau glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pakai Tinta Stabilo Ungu hanya untuk aksi, tautan, dan penanda aktif.",
+      "Do pertahankan radius 16px untuk kontrol dan 22px untuk kartu dalam aplikasi.",
+      "Do beri setiap kartu border tipis atau ring-foreground/10 agar tetap terbaca di mode gelap.",
+      "Do pakai rotasi 1–2° dan tumpukan kertas untuk momen ekspresif di landing.",
+      "Do tulis label dan pesan dalam Bahasa Indonesia yang ramah dan singkat."
+    ],
+    "donts": [
+      "Don't memakai gradient neon, glow berlebihan, atau ikon bergaya \"AI generik\".",
+      "Don't meniru dashboard SaaS korporat: hindari panel abu-abu tanpa aksen dan grafik tanpa karakter.",
+      "Don't meniru Duolingo: tanpa maskot, confetti berlebihan, atau reward yang ramai.",
+      "Don't memakai lebih dari satu aksen sekunder dalam satu layar.",
+      "Don't memakai bayangan gelap besar sebagai satu-satunya pemisah permukaan."
+    ]
+  }
+}
