@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Compass, Home, LayoutDashboard } from "lucide-react";
 
 import { Logo } from "@/components/logo";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 
 export default function NotFound() {
   return (
@@ -29,14 +29,14 @@ export default function NotFound() {
         </p>
 
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <Button render={<Link href="/dashboard" />}>
+          <ButtonLink href="/dashboard">
             <LayoutDashboard className="size-4" />
             Ke dashboard
-          </Button>
-          <Button variant="outline" render={<Link href="/" />}>
+          </ButtonLink>
+          <ButtonLink variant="outline" href="/">
             <Home className="size-4" />
             Halaman utama
-          </Button>
+          </ButtonLink>
         </div>
 
         <p className="mt-8 text-xs text-muted-foreground">

@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/empty-state";
 import { MaterialCard } from "@/components/materials/material-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { requireOnboardedProfile } from "@/lib/auth";
@@ -103,14 +104,14 @@ export default async function MaterialsPage({
         </div>
         {isMentor ? (
           <div className="flex gap-2">
-            <Button variant="outline" render={<Link href="/materials/mine" />}>
+            <ButtonLink variant="outline" href="/materials/mine">
               <BookOpen className="size-4" />
               Materi saya
-            </Button>
-            <Button render={<Link href="/materials/new" />}>
+            </ButtonLink>
+            <ButtonLink href="/materials/new">
               <PenLine className="size-4" />
               Tulis materi
-            </Button>
+            </ButtonLink>
           </div>
         ) : null}
       </div>
@@ -276,9 +277,9 @@ export default async function MaterialsPage({
           title="Materi tidak ditemukan"
           description="Coba kata kunci lain atau ubah filter kategori dan tingkat kesulitan."
           action={
-            <Button variant="outline" render={<Link href="/materials" />}>
+            <ButtonLink variant="outline" href="/materials">
               Reset filter
-            </Button>
+            </ButtonLink>
           }
         />
       )}

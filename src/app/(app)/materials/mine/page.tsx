@@ -4,7 +4,7 @@ import { BookOpen, Eye, PenLine, Plus, Star } from "lucide-react";
 
 import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { requireOnboardedProfile } from "@/lib/auth";
 import { difficultyLabels, formatDate } from "@/lib/format";
@@ -55,14 +55,14 @@ export default async function MyMaterialsPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" render={<Link href="/materials" />}>
+          <ButtonLink variant="outline" href="/materials">
             <BookOpen className="size-4" />
             Perpustakaan
-          </Button>
-          <Button render={<Link href="/materials/new" />}>
+          </ButtonLink>
+          <ButtonLink href="/materials/new">
             <Plus className="size-4" />
             Tulis materi
-          </Button>
+          </ButtonLink>
         </div>
       </div>
 
@@ -111,14 +111,14 @@ export default async function MyMaterialsPage() {
               </div>
 
               <div className="flex shrink-0 gap-2">
-                <Button
+                <ButtonLink
                   variant="outline"
                   size="sm"
-                  render={<Link href={`/materials/${material.slug}/edit`} />}
+                  href={`/materials/${material.slug}/edit`}
                 >
                   <PenLine className="size-4" />
                   Edit
-                </Button>
+                </ButtonLink>
                 <DeleteMaterialButton
                   materialId={material.id}
                   slug={material.slug}
@@ -133,10 +133,10 @@ export default async function MyMaterialsPage() {
           title="Belum ada materi"
           description="Tulis materi pertamamu dan bantu pelajar lain memahami topik baru."
           action={
-            <Button size="sm" render={<Link href="/materials/new" />}>
+            <ButtonLink size="sm" href="/materials/new">
               <Plus className="size-4" />
               Tulis materi
-            </Button>
+            </ButtonLink>
           }
         />
       )}

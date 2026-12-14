@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { requireOnboardedProfile } from "@/lib/auth";
@@ -513,14 +513,14 @@ export default async function ProgressPage() {
       </Card>
 
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" render={<Link href="/leaderboard" />}>
+        <ButtonLink variant="outline" href="/leaderboard">
           <Trophy className="size-4" />
           Lihat peringkat
-        </Button>
-        <Button variant="outline" render={<Link href="/notes" />}>
+        </ButtonLink>
+        <ButtonLink variant="outline" href="/notes">
           <BookOpen className="size-4" />
           Catatan saya
-        </Button>
+        </ButtonLink>
       </div>
     </div>
   );

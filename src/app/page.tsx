@@ -16,7 +16,7 @@ import {
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -112,17 +112,17 @@ export default async function LandingPage() {
           <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
             {user ? (
-              <Button render={<Link href="/dashboard" />}>Ke dashboard</Button>
+              <ButtonLink href="/dashboard">Ke dashboard</ButtonLink>
             ) : (
               <>
-                <Button
+                <ButtonLink
                   variant="ghost"
-                  render={<Link href="/login" />}
+                  href="/login"
                   className="hidden sm:inline-flex"
                 >
                   Masuk
-                </Button>
-                <Button render={<Link href="/register" />}>Daftar gratis</Button>
+                </ButtonLink>
+                <ButtonLink href="/register">Daftar gratis</ButtonLink>
               </>
             )}
           </div>
@@ -154,22 +154,22 @@ export default async function LandingPage() {
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button
+                <ButtonLink
                   size="lg"
                   className="h-12 gap-2 rounded-xl px-6 text-base"
-                  render={<Link href={user ? "/dashboard" : "/register"} />}
+                  href={user ? "/dashboard" : "/register"}
                 >
                   {user ? "Lanjutkan belajar" : "Mulai belajar sekarang"}
                   <ArrowRight className="size-4" />
-                </Button>
-                <Button
+                </ButtonLink>
+                <ButtonLink
                   size="lg"
                   variant="outline"
                   className="h-12 rounded-xl px-6 text-base"
-                  render={<Link href="#fitur" />}
+                  href="#fitur"
                 >
                   Lihat fitur
-                </Button>
+                </ButtonLink>
               </div>
 
               <div className="flex items-center gap-4 pt-2">
@@ -329,13 +329,10 @@ export default async function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <Button
-                className="gap-2 rounded-xl"
-                render={<Link href="/register" />}
-              >
+              <ButtonLink className="gap-2 rounded-xl" href="/register">
                 Coba sekarang
                 <ArrowRight className="size-4" />
-              </Button>
+              </ButtonLink>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -457,15 +454,15 @@ export default async function LandingPage() {
                 Gratis, tanpa kartu kredit. Buat akun dan temukan kelompok
                 belajarmu hari ini.
               </p>
-              <Button
+              <ButtonLink
                 size="lg"
                 variant="secondary"
                 className="h-12 gap-2 rounded-xl px-6 text-base"
-                render={<Link href={user ? "/dashboard" : "/register"} />}
+                href={user ? "/dashboard" : "/register"}
               >
                 {user ? "Buka dashboard" : "Buat akun gratis"}
                 <ArrowRight className="size-4" />
-              </Button>
+              </ButtonLink>
             </div>
           </div>
         </section>

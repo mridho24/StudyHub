@@ -11,7 +11,7 @@ import {
 
 import { StartQuizButton } from "@/app/(app)/quiz/[slug]/start-quiz-button";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { requireOnboardedProfile } from "@/lib/auth";
@@ -112,9 +112,12 @@ export default async function QuizResultPage({
         <p className="mt-2 text-sm text-muted-foreground">
           Selesaikan dulu kuis ini untuk melihat hasilnya.
         </p>
-        <Button className="mt-4" render={<Link href={`/quiz/${slug}/take?attempt=${attempt.id}`} />}>
+        <ButtonLink
+          className="mt-4"
+          href={`/quiz/${slug}/take?attempt=${attempt.id}`}
+        >
           Lanjutkan kuis
-        </Button>
+        </ButtonLink>
       </div>
     );
   }
@@ -203,10 +206,10 @@ export default async function QuizResultPage({
               slug={quiz.slug}
               questionCount={attempt.total_count}
             />
-            <Button variant="outline" render={<Link href="/quiz" />}>
+            <ButtonLink variant="outline" href="/quiz">
               <RotateCcw className="size-4" />
               Kuis lain
-            </Button>
+            </ButtonLink>
           </div>
         </div>
       </Card>

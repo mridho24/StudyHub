@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/empty-state";
 import { QuizCard } from "@/components/quiz/quiz-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { requireOnboardedProfile } from "@/lib/auth";
@@ -122,10 +123,10 @@ export default async function QuizPage({
         </div>
         <div className="flex gap-2">
           {profile.role === "mentor" || profile.role === "admin" ? (
-            <Button render={<Link href="/quiz/new" />}>
+            <ButtonLink href="/quiz/new">
               <Plus className="size-4" />
               Buat kuis
-            </Button>
+            </ButtonLink>
           ) : null}
           <div className="rounded-xl border bg-card px-3 py-2 text-center">
             <p className="text-lg font-extrabold leading-none">{totalAttempts}</p>
@@ -248,9 +249,9 @@ export default async function QuizPage({
           description="Kuis akan muncul di sini setelah mentor menerbitkannya."
           action={
             q ? (
-              <Button variant="outline" render={<Link href="/quiz" />}>
+              <ButtonLink variant="outline" href="/quiz">
                 Reset filter
-              </Button>
+              </ButtonLink>
             ) : undefined
           }
         />

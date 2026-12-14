@@ -16,7 +16,7 @@ import { EmptyState } from "@/components/empty-state";
 import { MaterialCard } from "@/components/materials/material-card";
 import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { requireOnboardedProfile } from "@/lib/auth";
@@ -275,14 +275,14 @@ export default async function DashboardPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" render={<Link href="/progress" />}>
+          <ButtonLink variant="outline" href="/progress">
             <Target className="size-4" />
             Atur target
-          </Button>
-          <Button render={<Link href="/materials" />}>
+          </ButtonLink>
+          <ButtonLink href="/materials">
             <BookOpen className="size-4" />
             Jelajahi materi
-          </Button>
+          </ButtonLink>
         </div>
       </div>
 
@@ -349,13 +349,13 @@ export default async function DashboardPage() {
                 title="Belum ada materi yang sedang dipelajari"
                 description="Pilih materi dari perpustakaan dan mulai tandai progresmu."
                 action={
-                  <Button
+                  <ButtonLink
                     size="sm"
                     variant="outline"
-                    render={<Link href="/materials" />}
+                    href="/materials"
                   >
                     Cari materi
-                  </Button>
+                  </ButtonLink>
                 }
               />
             )}
@@ -469,13 +469,13 @@ export default async function DashboardPage() {
             ) : (
               <div className="mt-3 space-y-2 text-sm text-muted-foreground">
                 <p>Belum ada target aktif. Buat target kecil agar lebih konsisten.</p>
-                <Button
+                <ButtonLink
                   size="sm"
                   variant="outline"
-                  render={<Link href="/progress" />}
+                  href="/progress"
                 >
                   Buat target
-                </Button>
+                </ButtonLink>
               </div>
             )}
           </Card>

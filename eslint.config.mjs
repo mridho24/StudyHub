@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Perkakas lokal yang bukan kode aplikasi:
+    ".opencode/**",
+    ".impeccable/**",
   ]),
 ]);
 

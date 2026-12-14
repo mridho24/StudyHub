@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   CalendarDays,
   Flame,
@@ -12,6 +11,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { requireOnboardedProfile } from "@/lib/auth";
 import { signOutAction } from "@/lib/actions/auth";
@@ -147,7 +147,7 @@ export default async function SettingsPage() {
               Kelola pengguna, materi, dan laporan komunitas.
             </p>
           </div>
-          <Button render={<Link href="/admin" />}>Buka panel admin</Button>
+          <ButtonLink href="/admin">Buka panel admin</ButtonLink>
         </Card>
       ) : null}
 

@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/empty-state";
 import { GroupCard } from "@/components/groups/group-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { requireOnboardedProfile } from "@/lib/auth";
@@ -227,9 +228,9 @@ export default async function GroupsPage({
           }
           action={
             tab === "mine" ? (
-              <Button variant="outline" render={<Link href="/groups" />}>
+              <ButtonLink variant="outline" href="/groups">
                 Jelajahi kelompok
-              </Button>
+              </ButtonLink>
             ) : undefined
           }
         />

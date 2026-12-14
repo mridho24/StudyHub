@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { NotebookPen, Search } from "lucide-react";
 
 import { EmptyState } from "@/components/empty-state";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { requireOnboardedProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -196,9 +196,9 @@ export default async function NotesPage({
           }
           action={
             q ? (
-              <Button variant="outline" render={<Link href="/notes" />}>
+              <ButtonLink variant="outline" href="/notes">
                 Reset pencarian
-              </Button>
+              </ButtonLink>
             ) : undefined
           }
         />

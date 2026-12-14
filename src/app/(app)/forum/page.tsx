@@ -13,6 +13,7 @@ import { EmptyState } from "@/components/empty-state";
 import { ThreadCard } from "@/components/forum/thread-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { requireOnboardedProfile } from "@/lib/auth";
@@ -146,10 +147,10 @@ export default async function ForumPage({
             sesama pelajar.
           </p>
         </div>
-        <Button render={<Link href="/forum/new" />}>
+        <ButtonLink href="/forum/new">
           <PenLine className="size-4" />
           Buat diskusi
-        </Button>
+        </ButtonLink>
       </div>
 
       {activeGroup ? (
@@ -308,10 +309,10 @@ export default async function ForumPage({
               : "Jadilah yang pertama memulai percakapan di forum."
           }
           action={
-            <Button size="sm" render={<Link href="/forum/new" />}>
+            <ButtonLink size="sm" href="/forum/new">
               <Plus className="size-4" />
               Buat diskusi
-            </Button>
+            </ButtonLink>
           }
         />
       )}

@@ -16,7 +16,7 @@ import { CategoryIcon } from "@/components/category-icon";
 import { MaterialCard } from "@/components/materials/material-card";
 import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { requireOnboardedProfile } from "@/lib/auth";
 import {
@@ -356,14 +356,14 @@ export default async function MaterialDetailPage({
               <p className="mt-3 text-sm text-muted-foreground">{author.bio}</p>
             ) : null}
             {canEdit ? (
-              <Button
+              <ButtonLink
                 variant="outline"
                 className="mt-4 w-full"
-                render={<Link href={`/materials/${material.slug}/edit`} />}
+                href={`/materials/${material.slug}/edit`}
               >
                 <PenLine className="size-4" />
                 Edit materi
-              </Button>
+              </ButtonLink>
             ) : null}
           </Card>
 

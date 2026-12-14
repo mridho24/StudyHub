@@ -12,7 +12,7 @@ import {
 import { CategoryIcon } from "@/components/category-icon";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { requireOnboardedProfile } from "@/lib/auth";
@@ -181,13 +181,13 @@ export default async function QuizDetailPage({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {quiz.author_id === profile.id || profile.role === "admin" ? (
-              <Button
+              <ButtonLink
                 variant="outline"
-                render={<Link href={`/quiz/${quiz.slug}/edit`} />}
+                href={`/quiz/${quiz.slug}/edit`}
               >
                 <PenLine className="size-4" />
                 Edit kuis
-              </Button>
+              </ButtonLink>
             ) : null}
             <StartQuizButton
               quizId={quiz.id}

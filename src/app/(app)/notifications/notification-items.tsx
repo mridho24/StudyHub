@@ -2,7 +2,6 @@
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
   Award,
   Bell,
@@ -18,6 +17,7 @@ import {
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card } from "@/components/ui/card";
 import {
   deleteNotificationAction,
@@ -159,14 +159,14 @@ export function NotificationItem({
 
       <div className="flex shrink-0 items-center gap-0.5">
         {notification.link ? (
-          <Button
+          <ButtonLink
             size="icon-sm"
             variant="ghost"
-            render={<Link href={notification.link} />}
+            href={notification.link}
             aria-label="Buka tautan"
           >
             <MessageSquare className="size-3.5" />
-          </Button>
+          </ButtonLink>
         ) : null}
         <Button
           size="icon-sm"
